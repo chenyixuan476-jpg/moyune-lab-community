@@ -43,6 +43,14 @@ michaelisMenten("10", "2", "2");               // "5"
 
 Invalid input returns `null` (or `{ ok: false }`) instead of throwing.
 
+## About this project / Support
+
+This repository is part of an AI education project that I develop personally, and it is still being improved. If you are interested in supporting it, please contact me via [GitHub Issues](https://github.com/chenyixuan476-jpg/moyune-lab-community/issues) or my GitHub profile ([@chenyixuan476-jpg](https://github.com/chenyixuan476-jpg)).
+
+本リポジトリは、私が個人で開発している AI 教育プロジェクトの一部で、現在も改善を続けています。ご支援に関心のある方は、ぜひご連絡ください。
+
+本仓库是我个人开发的 AI 教育项目的一部分，目前仍在完善中。有意支持的话，欢迎联系我。
+
 ## Contributing
 
 Issues and pull requests are welcome — new lab models, tests, and translations especially.
