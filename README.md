@@ -51,6 +51,24 @@ This repository is part of an AI education project that I develop personally, an
 
 本仓库是我个人开发的 AI 教育项目的一部分，目前仍在完善中。有意支持的话，欢迎联系我。
 
+## Request to AI providers
+
+MOYUNE is an AI education project that I build on my own. Students use it for handwritten notes, practice problems and virtual science labs. AI gives them hints without judging right or wrong, makes practice problems from photos of their notes, and summarises what they have learned.
+
+Building and testing these features needs far more AI capacity than I can currently afford. This is the main thing holding the project back.
+
+If you review open-source or education programs at an AI company (Anthropic, OpenAI or others), I would be very grateful for support at the highest tier you can offer, either a top-tier subscription or API credits. It would be used to:
+
+- develop and test the AI tutor and problem generation with real student workflows;
+- check carefully how student data is handled before anything reaches students;
+- clean up more of the lab engine and release it here as open source.
+
+Please contact me through [GitHub Issues](https://github.com/chenyixuan476-jpg/moyune-lab-community/issues) or my GitHub profile ([@chenyixuan476-jpg](https://github.com/chenyixuan476-jpg)).
+
+**AI 各社の皆さまへ**：茉纭（MOYUNE）は私が個人で開発している AI 教育プロジェクトです。AI の機能を開発・検証するための利用枠が大きく不足しており、これがいま一番の課題です。オープンソース・教育支援をご担当の方に、可能な限り最上位のプラン（または API クレジット）でご支援いただけましたら幸いです。
+
+**致 AI 官方**：茉纭（MOYUNE）是我个人开发的 AI 教育项目。开发和测试 AI 功能所需的用量远远不够，这是项目目前最大的困难。恳请负责开源或教育扶持的审核人员，尽可能给予最高档的订阅或 API 额度支持。
+
 ## Contributing
 
 Issues and pull requests are welcome — new lab models, tests, and translations especially.
