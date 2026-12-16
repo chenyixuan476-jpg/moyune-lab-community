@@ -1,2 +1,62 @@
 # moyune-lab-community
-各种实验室的仓库代码正在编辑收集中先开源部分还会玩更高，更更好的制作
+
+The open-source calculation engine behind the virtual science labs of **MOYUNE (茉纭)**, an AI education project by team **BOSSWOOLF**.
+
+It does lab math with exact decimals (no binary floating-point errors like `0.1 + 0.2 = 0.30000000000000004`), keeps units safe, and states each model's assumptions so learners know what a simulation can and cannot tell them.
+
+> 🚧 This is the first public part. More labs (UI, chemistry and more) are being cleaned up and will be released step by step.
+
+## Modules
+
+| Module | File | What it does |
+| --- | --- | --- |
+| Exact decimals | `src/lab/engine/decimal.ts` | Parse, round (banker's rounding), step and add numbers as exact decimals |
+| Units | `src/lab/engine/units.ts` | g / mg and L / mL / µL conversion; refuses to add mass to volume |
+| Physics: spring | `src/lab/engine/physics/spring.ts` | Ideal Hooke's-law oscillator, period `T = 2π√(m/k)` |
+| Biology: enzyme | `src/lab/engine/biology/enzyme.ts` | Michaelis–Menten rate and curve `v = Vmax[S]/(Km+[S])` |
+| Math: surface | `src/lab/engine/math/surface.ts` | 3D surface `z = a·sin(x)·cos(y)` |
+
+Each science module exports an `*_ASSUMPTIONS` list describing the model's limits.
+
+## Install
+
+```bash
+git clone https://github.com/chenyixuan476-jpg/moyune-lab-community.git
+cd moyune-lab-community
+npm install
+npm run typecheck
+```
+
+## Usage
+
+```ts
+import { addExact, addQuantities, springPeriod, michaelisMenten } from "./src/index.ts";
+
+addExact("0.1", "0.2");                       // "0.3"
+addQuantities([
+  { kind: "mass", value: "1.5", unit: "g" },
+  { kind: "mass", value: "250", unit: "mg" }
+]);                                            // { ok: true, kind: "mass", grams: "1.75" }
+springPeriod(0.5, 20);                         // ≈ 0.993 s
+michaelisMenten("10", "2", "2");               // "5"
+```
+
+Invalid input returns `null` (or `{ ok: false }`) instead of throwing.
+
+## Contributing
+
+Issues and pull requests are welcome — new lab models, tests, and translations especially.
+
+## License
+
+[Apache License 2.0](LICENSE) © BOSSWOOLF
+
+---
+
+### 日本語
+
+**茉纭（MOYUNE）** の仮想実験室で使っている計算エンジンを公開したものです。正確な十進数計算、単位の安全な扱い、各モデルの前提条件の明示を重視しています。現在は一部のみ公開中で、今後ほかの実験も順次公開します。
+
+### 中文
+
+这是 **茉纭（MOYUNE）** 虚拟实验室的计算引擎开源部分。各种实验室的代码还在整理收集中，目前先开源一部分，之后会继续做得更好、更完善。
