@@ -55,9 +55,9 @@ This repository is part of an AI education project that I develop personally, an
 
 MOYUNE is an AI education project that I build on my own. Students use it for handwritten notes, practice problems and virtual science labs. AI gives them hints without judging right or wrong, makes practice problems from photos of their notes, and summarises what they have learned.
 
-Building and testing these features needs far more AI capacity than I can currently afford. This is the main thing holding the project back.
+Building and testing these features needs far more AI capacity than I can currently afford. I develop with AI coding assistants, and their weekly limits regularly run out before the work is done. This is the main thing holding the project back.
 
-If you review open-source or education programs at an AI company (Anthropic, OpenAI or others), I would be very grateful for support at the highest tier you can offer, either a top-tier subscription or API credits. It would be used to:
+If you review open-source or education programs at an AI company (Anthropic, OpenAI or others), I would be very grateful for support at the highest tier you can offer, for example ChatGPT's highest plan (Pro 500), a top-tier Claude plan, or API credits. It would be used to:
 
 - develop and test the AI tutor and problem generation with real student workflows;
 - check carefully how student data is handled before anything reaches students;
@@ -65,9 +65,9 @@ If you review open-source or education programs at an AI company (Anthropic, Ope
 
 Please contact me through [GitHub Issues](https://github.com/chenyixuan476-jpg/moyune-lab-community/issues) or my GitHub profile ([@chenyixuan476-jpg](https://github.com/chenyixuan476-jpg)).
 
-**AI 各社の皆さまへ**：茉纭（MOYUNE）は私が個人で開発している AI 教育プロジェクトです。AI の機能を開発・検証するための利用枠が大きく不足しており、これがいま一番の課題です。オープンソース・教育支援をご担当の方に、可能な限り最上位のプラン（または API クレジット）でご支援いただけましたら幸いです。
+**AI 各社の皆さまへ**：茉纭（MOYUNE）は私が個人で開発している AI 教育プロジェクトです。AI の機能を開発・検証するための利用枠が大きく不足しており、これがいま一番の課題です。オープンソース・教育支援をご担当の方に、可能な限り最上位のプラン（例：ChatGPT の最上位プラン Pro 500）または API クレジットでご支援いただけましたら幸いです。開発に使っている AI の週ごとの利用上限が、作業の途中で尽きてしまうことがよくあります。
 
-**致 AI 官方**：茉纭（MOYUNE）是我个人开发的 AI 教育项目。开发和测试 AI 功能所需的用量远远不够，这是项目目前最大的困难。恳请负责开源或教育扶持的审核人员，尽可能给予最高档的订阅或 API 额度支持。
+**致 AI 官方**：茉纭（MOYUNE）是我个人开发的 AI 教育项目。开发和测试 AI 功能所需的用量远远不够，这是项目目前最大的困难。恳请负责开源或教育扶持的审核人员，尽可能给予最高档的支持，例如 ChatGPT 最高档的 Pro 500 订阅或 API 额度。开发时使用的 AI 每周额度经常在工作完成前就用完了。
 
 ## Contributing
 
