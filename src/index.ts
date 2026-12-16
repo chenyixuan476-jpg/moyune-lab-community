@@ -3,3 +3,6 @@ export * from "./lab/engine/units.ts";
 export * from "./lab/engine/physics/spring.ts";
 export * from "./lab/engine/biology/enzyme.ts";
 export * from "./lab/engine/math/surface.ts";
+
+export * from "./lab/engine/physics/pendulum.ts";
+export * from "./lab/engine/physics/optics.ts";
