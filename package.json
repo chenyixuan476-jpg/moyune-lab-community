@@ -1,7 +1,7 @@
 {
   "name": "moyune-lab-community",
   "version": "0.1.0",
-  "description": "Exact-decimal calculation engine for MOYUNE virtual science labs (physics, biology, math).",
+  "description": "Exact-decimal calculation engine for MOYUNE virtual science labs (physics, chemistry, biology, math).",
   "license": "Apache-2.0",
   "author": "BOSSWOOLF",
   "type": "module",
@@ -9,11 +9,12 @@
     "type": "git",
     "url": "https://github.com/chenyixuan476-jpg/moyune-lab-community.git"
   },
-  "keywords": ["education", "science-lab", "simulation", "decimal", "typescript"],
+  "keywords": ["education", "science-lab", "simulation", "decimal", "typescript", "physics", "chemistry"],
   "main": "src/index.ts",
   "files": ["src"],
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test"
   },
   "dependencies": {
     "decimal.js": "^10.4.3"

@@ -1,6 +1,7 @@
 /** z = a sin(x) cos(y). One demonstrated family, not a general formula parser. */
 
-export function surfaceHeight(x: number, y: number, amplitude: number): number {
+export function surfaceHeight(x: number, y: number, amplitude: number): number | null {
+  if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(amplitude)) return null;
   return amplitude * Math.sin(x) * Math.cos(y);
 }
 

@@ -29,16 +29,19 @@ export function canonical(value: Decimal): string {
   return value.toSignificantDigits(18).toString();
 }
 
-export function quantize(value: Decimal, step: string): Decimal {
-  const size = new Decimal(step);
-  if (size.lte(0)) throw new Error("step must be positive");
+export function quantize(value: Decimal, step: string): Decimal | null {
+  if (!value.isFinite()) return null;
+  const size = parseDecimal(step);
+  if (!size || size.lte(0)) return null;
   return value.div(size).toDecimalPlaces(0, Decimal.ROUND_HALF_EVEN).mul(size);
 }
 
 export function quantizedString(input: string, step: string): string | null {
   const value = parseDecimal(input);
   if (!value) return null;
-  return canonical(quantize(value, step));
+  const stepped = quantize(value, step);
+  if (!stepped) return null;
+  return canonical(stepped);
 }
 
 export function addExact(a: string, b: string): string | null {
@@ -51,7 +54,8 @@ export function addExact(a: string, b: string): string | null {
 export function bump(input: string, step: string, direction: -1 | 1): string | null {
   const value = parseDecimal(input);
   const size = parseDecimal(step);
-  if (!value || !size) return null;
+  if (!value || !size || size.lte(0)) return null;
+  if (direction !== -1 && direction !== 1) return null;
   return canonical(value.plus(size.mul(direction)));
 }
 

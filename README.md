@@ -4,7 +4,7 @@ The open-source calculation engine behind the virtual science labs of **MOYUNE (
 
 It does lab math with exact decimals (no binary floating-point errors like `0.1 + 0.2 = 0.30000000000000004`), keeps units safe, and states each model's assumptions so learners know what a simulation can and cannot tell them.
 
-> 🚧 This is the first public part. More labs (UI, chemistry and more) are being cleaned up and will be released step by step.
+> 🚧 Calculation modules are published first. Lab UI and further experiments are still being cleaned up and will be released step by step.
 
 ## Modules
 
@@ -13,6 +13,8 @@ It does lab math with exact decimals (no binary floating-point errors like `0.1 
 | Exact decimals | `src/lab/engine/decimal.ts` | Parse, round (banker's rounding), step and add numbers as exact decimals |
 | Units | `src/lab/engine/units.ts` | g / mg and L / mL / µL conversion; refuses to add mass to volume |
 | Physics: spring | `src/lab/engine/physics/spring.ts` | Ideal Hooke's-law oscillator, period `T = 2π√(m/k)` |
+| Physics: pendulum | `src/lab/engine/physics/pendulum.ts` | Small-angle period `T = 2π√(L/g)` |
+| Chemistry: dilution | `src/lab/engine/chemistry/dilution.ts` | Solution dilution `C1·V1 = C2·V2` with exact decimals and L / mL / µL |
 | Biology: enzyme | `src/lab/engine/biology/enzyme.ts` | Michaelis–Menten rate and curve `v = Vmax[S]/(Km+[S])` |
 | Math: surface | `src/lab/engine/math/surface.ts` | 3D surface `z = a·sin(x)·cos(y)` |
 
@@ -25,12 +27,21 @@ git clone https://github.com/chenyixuan476-jpg/moyune-lab-community.git
 cd moyune-lab-community
 npm install
 npm run typecheck
+npm test
 ```
 
 ## Usage
 
 ```ts
-import { addExact, addQuantities, springPeriod, michaelisMenten } from "./src/index.ts";
+import {
+  addExact,
+  addQuantities,
+  dilutedConcentration,
+  dilutedVolume,
+  michaelisMenten,
+  pendulumPeriod,
+  springPeriod
+} from "./src/index.ts";
 
 addExact("0.1", "0.2");                       // "0.3"
 addQuantities([
@@ -39,6 +50,11 @@ addQuantities([
 ]);                                            // { ok: true, kind: "mass", grams: "1.75" }
 springPeriod(0.5, 20);                         // ≈ 0.993 s
 michaelisMenten("10", "2", "2");               // "5"
+dilutedConcentration("0.5", "10", "mL", "250", "mL");
+                                               // { ok: true, concentration: "0.02" }
+dilutedVolume("1", "100", "mL", "0.2", "L");
+                                               // { ok: true, volume: "0.5", unit: "L" }
+pendulumPeriod(1);                             // ≈ 2.006 s at g = 9.80665
 ```
 
 Invalid input returns `null` (or `{ ok: false }`) instead of throwing.
@@ -71,7 +87,7 @@ Please contact me through [GitHub Issues](https://github.com/chenyixuan476-jpg/m
 
 ## Contributing
 
-Issues and pull requests are welcome — new lab models, tests, and translations especially.
+Issues and pull requests are welcome — new lab models, tests, and translations especially. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add a module.
 
 ## License
 

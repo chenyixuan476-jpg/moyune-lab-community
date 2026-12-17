@@ -15,8 +15,9 @@ export function michaelisMenten(vmax: string, km: string, substrate: string): st
 }
 
 export function enzymeCurve(vmax: string, km: string, count = 40): { s: string; v: string }[] | null {
+  if (!Number.isInteger(count) || count < 2) return null;
   const constant = parseDecimal(km);
-  if (!constant) return null;
+  if (!constant || constant.lte(0)) return null;
   const points: { s: string; v: string }[] = [];
   for (let i = 0; i < count; i += 1) {
     const s = constant.mul(4).mul(i).div(count - 1);
