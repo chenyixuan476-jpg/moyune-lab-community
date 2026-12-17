@@ -10,15 +10,19 @@ const MASS_IN_G: Record<MassUnit, string> = { g: "1", mg: "0.001" };
 const VOLUME_IN_ML: Record<VolumeUnit, string> = { L: "1000", mL: "1", uL: "0.001" };
 
 export function toGrams(value: string, unit: MassUnit): string | null {
+  const perUnit = MASS_IN_G[unit];
+  if (perUnit === undefined) return null;
   const amount = parseDecimal(value);
-  const factor = parseDecimal(MASS_IN_G[unit]);
+  const factor = parseDecimal(perUnit);
   if (!amount || !factor) return null;
   return canonical(amount.mul(factor));
 }
 
 export function toMilliliters(value: string, unit: VolumeUnit): string | null {
+  const perUnit = VOLUME_IN_ML[unit];
+  if (perUnit === undefined) return null;
   const amount = parseDecimal(value);
-  const factor = parseDecimal(VOLUME_IN_ML[unit]);
+  const factor = parseDecimal(perUnit);
   if (!amount || !factor) return null;
   return canonical(amount.mul(factor));
 }
