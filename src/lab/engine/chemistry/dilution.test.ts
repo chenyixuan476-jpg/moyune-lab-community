@@ -1,6 +1,11 @@
 import { test } from "node:test";
 import { deepEqual, ok } from "node:assert/strict";
-import { DILUTION_ASSUMPTIONS, dilutedConcentration, dilutedVolume } from "./dilution.ts";
+import {
+  DILUTION_ASSUMPTIONS,
+  dilutedConcentration,
+  dilutedVolume,
+  dilutionPrep,
+} from "./dilution.ts";
 
 test("dilutedConcentration solves C2 = C1·V1 / V2 across volume units", () => {
   deepEqual(dilutedConcentration("0.5", "10", "mL", "250", "mL"), {
@@ -97,4 +102,51 @@ test("DILUTION_ASSUMPTIONS names the identity and the ideal-mixing limit", () =>
   ok(DILUTION_ASSUMPTIONS.length >= 3);
   ok(DILUTION_ASSUMPTIONS.every((line) => line.length > 0));
   ok(DILUTION_ASSUMPTIONS.some((line) => line.includes("C1·V1 = C2·V2")));
+});
+
+test("dilutionPrep calculates stock and solvent volumes and rejects concentration", () => {
+  deepEqual(dilutionPrep("2", "0.1", "250", "mL", "mL"), {
+    ok: true,
+    stockVolume: "12.5",
+    stockUnit: "mL",
+    solventVolume: "237.5",
+    solventUnit: "mL",
+  });
+  deepEqual(dilutionPrep("10", "0.05", "1", "L", "mL"), {
+    ok: true,
+    stockVolume: "5",
+    stockUnit: "mL",
+    solventVolume: "0.995",
+    solventUnit: "L",
+  });
+  deepEqual(dilutionPrep("2", "2", "100", "mL"), {
+    ok: true,
+    stockVolume: "100",
+    stockUnit: "mL",
+    solventVolume: "0",
+    solventUnit: "mL",
+  });
+  deepEqual(dilutionPrep("2", "0", "100", "mL"), {
+    ok: true,
+    stockVolume: "0",
+    stockUnit: "mL",
+    solventVolume: "100",
+    solventUnit: "mL",
+  });
+  deepEqual(dilutionPrep("1", "2", "100", "mL"), {
+    ok: false,
+    code: "not-a-dilution",
+  });
+  deepEqual(dilutionPrep("0", "0.1", "100", "mL"), {
+    ok: false,
+    code: "non-positive",
+  });
+  deepEqual(dilutionPrep("2", "-0.1", "100", "mL"), {
+    ok: false,
+    code: "non-positive",
+  });
+  deepEqual(dilutionPrep("2", "0.1", "100", "mL", "bucket" as "mL"), {
+    ok: false,
+    code: "invalid-number",
+  });
 });

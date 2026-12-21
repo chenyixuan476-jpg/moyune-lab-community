@@ -10,13 +10,22 @@ It does lab math with exact decimals (no binary floating-point errors like `0.1 
 
 | Module | File | What it does |
 | --- | --- | --- |
-| Exact decimals | `src/lab/engine/decimal.ts` | Parse, round (banker's rounding), step and add numbers as exact decimals |
+| Exact decimals | `src/lab/engine/decimal.ts` | Parse, round (banker's rounding), step, add, subtract, multiply, and divide exact decimals |
 | Units | `src/lab/engine/units.ts` | g / mg and L / mL / µL conversion; refuses to add mass to volume |
-| Physics: spring | `src/lab/engine/physics/spring.ts` | Ideal Hooke's-law oscillator, period `T = 2π√(m/k)` |
-| Physics: pendulum | `src/lab/engine/physics/pendulum.ts` | Small-angle period `T = 2π√(L/g)` |
-| Chemistry: dilution | `src/lab/engine/chemistry/dilution.ts` | Solution dilution `C1·V1 = C2·V2` with exact decimals and L / mL / µL |
+| Physics: spring | `src/lab/engine/physics/spring.ts` | Ideal Hooke's-law oscillator `T = 2π√(m/k)`, `ω = √(k/m)`, `E = ½kx²` |
+| Physics: pendulum | `src/lab/engine/physics/pendulum.ts` | Small-angle period `T = 2π√(L/g)` and inverse length `L = g(T/2π)²` |
+| Physics: Ohm's law | `src/lab/engine/physics/ohm.ts` | DC `V = I·R`, power `P = V·I`, series/parallel equivalent resistance |
+| Physics: projectile | `src/lab/engine/physics/projectile.ts` | Ideal flat-ground range, max height, flight time, and trajectory position |
+| Physics: optics | `src/lab/engine/physics/optics.ts` | Snell's law, critical angle, and exact-decimal thin-lens equation `1/f = 1/do + 1/di` |
+| Chemistry: dilution | `src/lab/engine/chemistry/dilution.ts` | Solution dilution `C1·V1 = C2·V2` and bench recipe (`dilutionPrep`) with L / mL / µL |
+| Chemistry: molarity | `src/lab/engine/chemistry/molarity.ts` | `n = m/M` and `c = n/V` solution preparation across g / mg and L / mL / µL |
+| Chemistry: pH | `src/lab/engine/chemistry/ph.ts` | `pH`, `[H+]`, `pOH`, and strong acid/base pH with water autoionization at 25 °C |
+| Chemistry: ideal gas | `src/lab/engine/chemistry/idealGas.ts` | Ideal gas law `PV = nRT` with exact SI 2019 `R = 8.314462618 kPa·L/(mol·K)` |
 | Biology: enzyme | `src/lab/engine/biology/enzyme.ts` | Michaelis–Menten rate and curve `v = Vmax[S]/(Km+[S])` |
+| Biology: growth | `src/lab/engine/biology/growth.ts` | Exponential and logistic growth, doubling time, and logistic curve sampling |
+| Biology: Hardy–Weinberg | `src/lab/engine/biology/hardyWeinberg.ts` | Exact-decimal allele/genotype equilibrium `p² + 2pq + q² = 1` and expected counts |
 | Math: surface | `src/lab/engine/math/surface.ts` | 3D surface `z = a·sin(x)·cos(y)` |
+| Math: statistics | `src/lab/engine/math/statistics.ts` | Exact-decimal mean, population/sample standard deviation, and percent error |
 
 Each science module exports an `*_ASSUMPTIONS` list describing the model's limits.
 
@@ -38,9 +47,18 @@ import {
   addQuantities,
   dilutedConcentration,
   dilutedVolume,
+  dilutionPrep,
+  hardyWeinbergFrequencies,
+  idealGasVolume,
+  massForMolarity,
   michaelisMenten,
+  ohmCurrent,
   pendulumPeriod,
-  springPeriod
+  percentError,
+  projectileRange,
+  springPeriod,
+  strongAcidPh,
+  thinLensImage
 } from "./src/index.ts";
 
 addExact("0.1", "0.2");                       // "0.3"
@@ -54,6 +72,16 @@ dilutedConcentration("0.5", "10", "mL", "250", "mL");
                                                // { ok: true, concentration: "0.02" }
 dilutedVolume("1", "100", "mL", "0.2", "L");
                                                // { ok: true, volume: "0.5", unit: "L" }
+dilutionPrep("2", "0.1", "250", "mL");
+                                               // { ok: true, stockVolume: "12.5", stockUnit: "mL", solventVolume: "237.5", solventUnit: "mL" }
+massForMolarity("0.5", "250", "mL", "58.44");  // { ok: true, mass: "7.305", unit: "g" }
+strongAcidPh("0");                             // "7"
+idealGasVolume("1", "273.15", "100", "L");     // ≈ 22.711 L
+ohmCurrent("5", "10");                         // "0.5"
+projectileRange(10, 45, 10);                   // ≈ 10 m
+thinLensImage("0.1", "0.3");                   // { ok: true, imageDistanceM: "0.15", magnification: "-0.5", imageType: "real", orientation: "inverted" }
+hardyWeinbergFrequencies("0.3");               // { p: "0.3", q: "0.7", aaDom: "0.09", het: "0.42", aaRec: "0.49" }
+percentError("9.8", "10");                     // "2"
 pendulumPeriod(1);                             // ≈ 2.006 s at g = 9.80665
 ```
 

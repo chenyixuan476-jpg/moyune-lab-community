@@ -5,6 +5,7 @@ Decimal.set({ precision: 40, rounding: Decimal.ROUND_HALF_EVEN });
 const NUMERIC = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i;
 
 export function parseDecimal(input: string): Decimal | null {
+  if (typeof input !== "string") return null;
   const text = input.trim();
   if (!NUMERIC.test(text)) return null;
   try {
@@ -49,6 +50,27 @@ export function addExact(a: string, b: string): string | null {
   const right = parseDecimal(b);
   if (!left || !right) return null;
   return canonical(left.plus(right));
+}
+
+export function subtractExact(a: string, b: string): string | null {
+  const left = parseDecimal(a);
+  const right = parseDecimal(b);
+  if (!left || !right) return null;
+  return canonical(left.minus(right));
+}
+
+export function multiplyExact(a: string, b: string): string | null {
+  const left = parseDecimal(a);
+  const right = parseDecimal(b);
+  if (!left || !right) return null;
+  return canonical(left.mul(right));
+}
+
+export function divideExact(a: string, b: string): string | null {
+  const left = parseDecimal(a);
+  const right = parseDecimal(b);
+  if (!left || !right || right.isZero()) return null;
+  return canonical(left.div(right));
 }
 
 export function bump(input: string, step: string, direction: -1 | 1): string | null {

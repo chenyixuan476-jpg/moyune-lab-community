@@ -1,6 +1,12 @@
 import { test } from "node:test";
 import { equal, ok } from "node:assert/strict";
-import { SPRING_ASSUMPTIONS, springExtension, springPeriod } from "./spring.ts";
+import {
+  SPRING_ASSUMPTIONS,
+  springAngularFrequency,
+  springEnergy,
+  springExtension,
+  springPeriod,
+} from "./spring.ts";
 
 function assertClose(actual: number | null, expected: number): void {
   ok(actual !== null && Number.isFinite(actual));
@@ -31,6 +37,18 @@ test("springExtension is harmonic motion measured from equilibrium", () => {
   equal(springExtension(Number.NaN, 0, 0), null);
   equal(springExtension(1, Number.POSITIVE_INFINITY, 0), null);
   equal(springExtension(1, 1, Number.NEGATIVE_INFINITY), null);
+});
+
+test("springAngularFrequency and springEnergy match oscillator identities", () => {
+  assertClose(springAngularFrequency(0.5, 20), Math.sqrt(40));
+  equal(springAngularFrequency(0, 20), null);
+  equal(springAngularFrequency(0.5, -1), null);
+  equal(springAngularFrequency(Number.NaN, 1), null);
+  assertClose(springEnergy(20, 0.1), 0.1);
+  assertClose(springEnergy(20, -0.1), 0.1);
+  equal(springEnergy(20, 0), 0);
+  equal(springEnergy(0, 0.1), null);
+  equal(springEnergy(20, Number.POSITIVE_INFINITY), null);
 });
 
 test("SPRING_ASSUMPTIONS names Hooke's law and its limits", () => {

@@ -1,6 +1,16 @@
 import { test } from "node:test";
 import { equal, ok } from "node:assert/strict";
-import { addExact, bump, canonical, parseDecimal, quantize, quantizedString } from "./decimal.ts";
+import {
+  addExact,
+  bump,
+  canonical,
+  divideExact,
+  multiplyExact,
+  parseDecimal,
+  quantize,
+  quantizedString,
+  subtractExact,
+} from "./decimal.ts";
 
 test("addExact keeps decimal sums that binary floats distort", () => {
   equal(addExact("0.1", "0.2"), "0.3");
@@ -70,4 +80,16 @@ test("bump steps by a positive amount and rejects a bad step", () => {
   equal(bump("1", "0", 1), null);
   equal(bump("1", "-0.1", 1), null);
   equal(bump("1", "0.1", 2 as unknown as -1 | 1), null);
+});
+
+test("subtractExact, multiplyExact, and divideExact avoid binary float error", () => {
+  equal(subtractExact("0.3", "0.1"), "0.2");
+  equal(multiplyExact("0.1", "0.2"), "0.02");
+  equal(divideExact("1", "8"), "0.125");
+  equal(divideExact("1", "0"), null);
+  equal(divideExact("1", "-0"), null);
+  equal(subtractExact("x", "1"), null);
+  equal(multiplyExact("1", "NaN"), null);
+  equal(parseDecimal(123 as unknown as string), null);
+  equal(parseDecimal(null as unknown as string), null);
 });
