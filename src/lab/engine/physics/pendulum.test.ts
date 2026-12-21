@@ -1,6 +1,11 @@
 import { test } from "node:test";
 import { equal, ok } from "node:assert/strict";
-import { PENDULUM_ASSUMPTIONS, STANDARD_GRAVITY, pendulumPeriod } from "./pendulum.ts";
+import {
+  PENDULUM_ASSUMPTIONS,
+  STANDARD_GRAVITY,
+  pendulumLength,
+  pendulumPeriod,
+} from "./pendulum.ts";
 
 function assertClose(actual: number | null, expected: number): void {
   ok(actual !== null && Number.isFinite(actual));
@@ -30,6 +35,18 @@ test("pendulumPeriod returns null for non-positive or non-finite input", () => {
   equal(pendulumPeriod(Number.POSITIVE_INFINITY), null);
   equal(pendulumPeriod(1, Number.NaN), null);
   equal(pendulumPeriod(1e-9) !== null, true);
+});
+
+test("pendulumLength inverts pendulumPeriod and rejects invalid inputs", () => {
+  const period = pendulumPeriod(1.5);
+  ok(period !== null);
+  if (period === null) return;
+  assertClose(pendulumLength(period), 1.5);
+  assertClose(pendulumLength(2 * Math.PI, 4), 4);
+  equal(pendulumLength(0), null);
+  equal(pendulumLength(-2), null);
+  equal(pendulumLength(1, 0), null);
+  equal(pendulumLength(Number.NaN), null);
 });
 
 test("PENDULUM_ASSUMPTIONS states the small-angle limit", () => {
